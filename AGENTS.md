@@ -17,3 +17,14 @@ When updating portfolio projects:
 
 - Read `PORTFOLIO_GUIDELINES.md`.
 - Use real screenshots, public-safe details, and avoid implying client endorsement unless explicitly approved.
+
+## Practical Coding Guidance
+
+These guidelines complement the project-specific constraints in this file. More specific safety and workflow rules take precedence.
+
+- Think before changing code: state assumptions and material tradeoffs, surface plausible interpretations and simpler options, and ask only when ambiguity could change the outcome.
+- Prefer the smallest complete solution. Avoid speculative features, single-use abstractions, unrequested configurability, and defensive handling for impossible cases. Simplify any implementation that is more complex than the task requires.
+- Keep edits surgical: follow local style, leave unrelated code and formatting untouched, and remove only artifacts your change makes unused.
+- For multi-step work, define observable success criteria and verify them before reporting completion.
+
+Source: [Karpathy coding guidelines](https://github.com/multica-ai/andrej-karpathy-skills/blob/main/CLAUDE.md).
