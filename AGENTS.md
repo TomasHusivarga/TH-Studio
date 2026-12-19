@@ -18,6 +18,20 @@ When updating portfolio projects:
 - Read `PORTFOLIO_GUIDELINES.md`.
 - Use real screenshots, public-safe details, and avoid implying client endorsement unless explicitly approved.
 
+## Website edits
+
+Automatically select skills by the intended result, including ordinary requests like "make this better". Before editing, read the matching `.agents/skills/<name>/SKILL.md` files and apply the relevant guidance. Use paths relative to this repository even when the chat started elsewhere. If skills are missing, run `.agents/install-skills.ps1` to restore them. Keep the existing design, language, client privacy and deployment rules above generic examples.
+
+- For HTML, CSS, JS and Vite changes use `best-practices`. For visual design, responsive layouts and interactions use `frontend-design` and `accessibility`. Check keyboard focus, touch targets, contrast and reduced motion.
+- For public page content, titles, links and indexing use `seo`. For diagnostics use `seo-audit`, for JSON-LD use `schema`, for navigation and new URLs use `site-architecture`, and for AI search visibility use `ai-seo`.
+- For service and project copy use `copywriting` for drafts or `copy-editing` for revisions. Use `content-strategy` for topic planning, `cro` for enquiries and calls to action, and `conversion-tracking` for requested measurement work. Use connected Search Console or Analytics data for the correct property when relevant and available. Never invent results or add tracking by default.
+- For images, fonts, GSAP, Lenis, Three.js and loading behavior use `performance`. Use `core-web-vitals` for loading, responsiveness or layout shift investigations. Distinguish lab measurements from real visitor data.
+- Use `web-quality-audit` for broad reviews and `security-best-practices` for explicit security work. Keep routine edits focused on the affected pages.
+
+For new or renamed pages check Vite inputs, internal links, both public sitemaps and robots directives. Check canonicals, reciprocal hreflang and the language switch in `src/js/shared-layout.js` where translations exist. Keep structured data consistent with visible content.
+
+After site changes run `npm run build` and check the affected output under the GitHub Pages base `/TH-Studio/`. Use `playwright` for changed layouts and flows at mobile and desktop widths. Resolve its wrapper under `.agents/skills/playwright/scripts/` using Git Bash on Windows. Respect capture consent and report any untested states. Follow `DEPLOYMENT.md` for variant-specific work. Keep the Jaspravim variant free of direct contact details.
+
 ## Practical Coding Guidance
 
 These guidelines complement the project-specific constraints in this file. More specific safety and workflow rules take precedence.
