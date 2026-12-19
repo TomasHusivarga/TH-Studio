@@ -23,7 +23,7 @@ if (-not (Test-Path $noticePath)) {
     exit 1
 }
 $notice = (Get-Content $noticePath -Raw -Encoding UTF8).Replace('{{profile}}', $jaspravimProfile)
-$noticeSk = $notice.Replace('{{title}}', 'Čo chceš vytvoriť?').Replace('{{message}}', 'Napíš mi pár viet o projekte cez Jaspravím. Ozvem sa do 24 hodín.').Replace('{{action}}', 'Napísať cez Jaspravím')
+$noticeSk = $notice.Replace('{{title}}', 'Čo chcete vytvoriť?').Replace('{{message}}', 'Napíšte mi pár viet o projekte cez Jaspravím. Ozvem sa do 24 hodín.').Replace('{{action}}', 'Napísať cez Jaspravím')
 $noticeEn = $notice.Replace('{{title}}', 'What do you have in mind?').Replace('{{message}}', 'Tell me about your project on Jaspravím. I will reply within 24 hours.').Replace('{{action}}', 'Message me on Jaspravím')
 
 $htmlFiles = Get-ChildItem $dest -Filter "*.html" -Recurse

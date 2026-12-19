@@ -2,6 +2,8 @@
 
 Speak English in chat.
 
+Address visitors in Slovak using natural, professional vykanie throughout the site, including forms, articles and metadata. Use lowercase vy, vám and váš within sentences. Keep Tomáš's first-person voice and preserve direct quotations.
+
 Before taking an action, consider the purpose and intended outcome of the workflow. Choose steps that advance that outcome; do not follow steps mechanically or act without considering how they fit the overall goal.
 
 When writing or editing public blog posts for this portfolio:

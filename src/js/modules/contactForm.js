@@ -49,7 +49,7 @@ export function initContactForm() {
       form.reset();
       status.textContent = en ? 'Message sent. I’ll reply within 24 hours.' : 'Správa bola odoslaná. Ozvem sa do 24 hodín.';
     } catch {
-      status.textContent = en ? 'Couldn’t send. Try again or email me.' : 'Správu sa nepodarilo odoslať. Skús to znova alebo mi napíš e-mail.';
+      status.textContent = en ? 'Couldn’t send. Try again or email me.' : 'Správu sa nepodarilo odoslať. Skúste to znova alebo mi napíšte e-mail.';
     } finally {
       button.disabled = false;
     }

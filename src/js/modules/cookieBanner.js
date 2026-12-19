@@ -12,7 +12,7 @@ export function initCookieBanner(onAccept) {
   const banner = document.createElement('aside');
   banner.id = 'cookie-banner';
   banner.innerHTML = `
-    <p>${en ? 'Allow anonymous visit statistics?' : 'Povolíš anonymnú štatistiku návštevnosti?'}
+    <p>${en ? 'Allow anonymous visit statistics?' : 'Povolíte anonymnú štatistiku návštevnosti?'}
       <a href="/TH-Studio/gdpr.html">${en ? 'Details' : 'Podrobnosti'}</a>
     </p>
     <button id="cookie-decline">${en ? 'Decline' : 'Nie'}</button>
