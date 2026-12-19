@@ -72,19 +72,10 @@ async function inspect(url) {
   }
   pages.set(url, data);
   if (relative === '' || relative === 'en/') {
-    const spikes = await page.locator('.sculpture canvas').evaluate(canvas => {
-      const { width, height } = canvas;
-      const pixels = canvas.getContext('2d').getImageData(0, 0, width, height).data;
-      const edge = [];
-      for (let y = 0; y < height; y++) {
-        let x = 0;
-        while (x < width && pixels[(y * width + x) * 4 + 3] < 128) x++;
-        if (x < width) edge.push(x);
-      }
-      if (edge.length < height / 2) throw new Error('Missing knot silhouette');
-      return edge.filter((x, i) => x + 2 < Math.min(edge[i - 4], edge[i + 4])).length;
-    });
-    if (spikes > 4) report(`jagged knot silhouette (${spikes} sharp tips)`);
+    const previews = page.locator('#hero a[href*="/projects/"] img');
+    if (await previews.count() !== 2 || !await previews.evaluateAll(images =>
+      images.every(image => image.complete && image.naturalWidth > 0)
+    )) report('missing desktop or mobile project preview');
     await page.setViewportSize({ width: 1366, height: 668 });
     const action = await page.locator('#hero .btn-primary').boundingBox();
     if (action.y + action.height > 668) report('quote action is below the first laptop screen');
