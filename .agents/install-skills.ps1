@@ -23,7 +23,8 @@ Install-PortfolioSkills 'addyosmani/web-quality-skills' 'afa8da942115f2961fdbfa8
 )
 Install-PortfolioSkills 'coreyhaines31/marketingskills' '90606af73c0848bc7d86e011a2e305c83961e0b3' 'skills' @(
     'seo-audit', 'schema', 'site-architecture', 'ai-seo', 'cro', 'copywriting', 'copy-editing',
-    'content-strategy', 'conversion-tracking'
+    'content-strategy', 'conversion-tracking', 'marketing-psychology', 'customer-research',
+    'product-marketing', 'offers', 'ab-testing'
 )
 Install-PortfolioSkills 'anthropics/skills' 'c82f95bc9d46711013adb11f692bcd915f559ce0' 'skills' @('frontend-design')
 Install-PortfolioSkills 'openai/skills' '49f948faa9258a0c61caceaf225e179651397431' 'skills/.curated' @(

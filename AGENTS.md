@@ -32,6 +32,14 @@ For new or renamed pages check Vite inputs, internal links, both public sitemaps
 
 After site changes run `npm run build` and check the affected output under the GitHub Pages base `/TH-Studio/`. Use `playwright` for changed layouts and flows at mobile and desktop widths. Resolve its wrapper under `.agents/skills/playwright/scripts/` using Git Bash on Windows. Respect capture consent and report any untested states. Follow `DEPLOYMENT.md` for variant-specific work. Keep the Jaspravim variant free of direct contact details.
 
+### Website enquiries
+
+For homepage, service, case study and contact improvements, automatically pair `marketing-psychology` with `cro`, even for requests like "make the homepage better". Aim for genuine enquiries from people who need a website, shop or redesign. Keep informational articles useful and link to a relevant service only where it helps the reader.
+
+- Match the visitor's problem to a specific service and a real, comparable project. Show what changed and why it matters near the decision point. Use `product-marketing` for positioning, `customer-research` for patterns in actual feedback and `offers` for clarifying scope and value. Treat unverified objections as hypotheses. Never invent endorsements, results, urgency, prices or commitments.
+- Give each decision one clear next step. Carry the chosen service through to `#kontakt` where practical, let visitors correct it and avoid asking them to repeat themselves. Make a short first message easy to write, explain what happens next and test the mobile path in the affected language.
+- Check existing source attribution in `src/js/modules/leadSourceTracking.js` and submission handling in `src/js/modules/contactForm.js`. Distinguish button clicks, email link opens, Formspree acceptance and confirmed relevant enquiries. Judge success by relevant enquiries per visit when reliable data exists. Mock success and failure for QA without sending real leads. Use `ab-testing` for experiment design and check traffic sufficiency before drawing conclusions.
+
 ## Practical Coding Guidance
 
 These guidelines complement the project-specific constraints in this file. More specific safety and workflow rules take precedence.
