@@ -6,9 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ochrana osobných údajov | Tomáš Husivarga – TH Studio</title>
     <link rel="canonical" href="https://tomashusivarga.github.io/TH-Studio/gdpr.html">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
-        rel="stylesheet">
+    <meta name="description" content="Ako TH Studio spracúva údaje z kontaktného formulára a štatistiky návštevnosti webu.">
     <link rel="stylesheet" href="/src/css/style.css" />
     <link rel="icon" type="image/svg+xml" href="/TH-Studio/favicon.svg">
     <link rel="icon" type="image/png" sizes="48x48" href="/TH-Studio/favicon-48x48.png">
@@ -25,14 +23,12 @@
 
         .legal-content h1 {
             color: var(--text);
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 2.5rem;
+            font-size: clamp(1.95rem, 6vw, 3rem);
             margin-bottom: 2rem;
         }
 
         .legal-content h2 {
             color: var(--text);
-            font-family: 'Plus Jakarta Sans', sans-serif;
             font-size: 1.5rem;
             margin-top: 3rem;
             margin-bottom: 1rem;
@@ -61,26 +57,7 @@
 </head>
 
 <body>
-    <!-- Background Grid -->
-    <div class="bg-grid"></div>
-
-    <!-- NAV -->
-    <nav id="nav" style="background: rgba(8, 12, 24, 0.95); border-bottom: 1px solid var(--border);">
-        <a href="/TH-Studio/" class="nav-logo" aria-label="TH Studio Home" title="TH Studio – Domov">
-            <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect width="100" height="100" rx="20" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.1)" />
-                <defs>
-                    <linearGradient id="logo-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="var(--accent)" />
-                        <stop offset="100%" stop-color="var(--amber)" />
-                    </linearGradient>
-                </defs>
-                <path d="M25 35 H75 V45 H55 V75 H45 V45 H25 V35 Z" fill="url(#logo-gradient)" />
-            </svg>
-            <span>TH Studio</span>
-        </a>
-    </nav>
-
+    <div data-shared-header></div>
     <main class="legal-content">
         <a href="/TH-Studio/" class="back-btn" title="Späť na hlavnú stránku">← Späť na hlavnú stránku</a>
 
@@ -142,22 +119,7 @@
         </p>
     </main>
 
-    <footer id="footer" style="margin-top:0;">
-        <div class="footer-inner">
-            <div class="footer-left" style="display:flex; flex-direction:column; gap:0.2rem;">
-                <span class="footer-brand">TH Studio</span>
-                <span class="footer-copy">
-                    © 2026 Tomáš Husivarga · Všetky práva vyhradené<br>
-                    <a href="/TH-Studio/gdpr.html" title="Ochrana osobných údajov – GDPR"
-                        style="text-decoration: underline; display: inline-block; margin-top: 0.2rem;">Ochrana osobných
-                        údajov</a>
-                </span>
-            </div>
-            <a href="#" class="footer-top" title="Späť na začiatok stránky">Späť hore ↑</a>
-        </div>
-    </footer>
-  <div data-shared-footer></div>
-  <script type="module" src="/src/js/shared-layout.js"></script>
+    <div data-shared-footer></div>
+    <script type="module" src="/src/js/shared-layout.js"></script>
 </body>
-
 </html>

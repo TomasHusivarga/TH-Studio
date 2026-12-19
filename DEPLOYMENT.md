@@ -1,18 +1,29 @@
 # Deployment Notes
 
-Updated: 2026-05-27
+Updated: 2026-12-19
 
 ## Public Portfolio
 
 - Source/build project: `D:\PORTFOLIO WEBSITE`
 - Main public GitHub Pages URL: `https://tomashusivarga.github.io/TH-Studio/`
-- Normal production build command:
+- On a fresh checkout, run `npm ci` and `npx playwright install chromium --only-shell`.
+- Build and verify before publishing.
 
 ```powershell
 npm run build
+npm test
 ```
 
-This creates `dist/` with the GitHub Pages base path from `vite.config.js`.
+Use `npm run build` for the release. The postbuild step captures the two social cards and excludes contact details from three project previews in `dist/`. A plain `vite build` skips those steps. The browser tests intercept all Formspree requests. They verify the form states without sending leads. Preview with `npm run preview -- --host 127.0.0.1` and open the printed URL including `/TH-Studio/`. A push to `main` triggers GitHub Pages deployment.
+
+## Measuring enquiries
+
+Compare equivalent 28-day periods before and after release. Record the release date and keep Slovak and English results separate.
+
+1. In Search Console, compare non-brand clicks and impressions by landing page and query. Separate searches for a developer from searches for the businesses shown in case studies.
+2. Use consented visits and the landing page, referring origin and campaign fields on received enquiries to identify sources. Leave missing sources unknown. Keep direct email and platform enquiries separate if their source is unknown.
+3. Count a qualified enquiry once per genuine project with a service fit and a reachable prospect. Record a win only when the client agrees to proceed. Keep messages and client details out of Git.
+4. Calculate attributable qualified enquiries per 100 visits using comparable traffic, and wins per qualified enquiry for the same cohort. Show counts alongside rates. A button click or successful form response alone does not establish a lead or a sale. Avoid attributing changes to the redesign without sufficient evidence.
 
 ## Jaspravim No-Direct-Contact Version
 

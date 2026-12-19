@@ -39,7 +39,7 @@ const getUtmParams = () => {
 
   for (const field of TRACKED_FIELDS.filter((field) => field.startsWith('utm_'))) {
     const value = params.get(field);
-    if (value) utm[field] = value;
+    if (value) utm[field] = value.slice(0, 150);
   }
 
   return utm;
@@ -69,13 +69,16 @@ const ensureHiddenField = (form, name) => {
   return input;
 };
 
+const pageAddress = () => location.origin + location.pathname;
+const referralOrigin = () => document.referrer ? new URL(document.referrer).origin : 'direct';
+
 const getTrackingValues = () => {
   const storedUtm = getStoredUtmParams();
 
   return {
-    page_url: window.location.href,
-    landing_page: getStoredValue(STORAGE_KEYS.landingPage) || window.location.href,
-    referrer: getStoredValue(STORAGE_KEYS.referrer) || document.referrer || 'direct',
+    page_url: pageAddress(),
+    landing_page: getStoredValue(STORAGE_KEYS.landingPage) || pageAddress(),
+    referrer: getStoredValue(STORAGE_KEYS.referrer) || referralOrigin(),
     utm_source: storedUtm.utm_source || '',
     utm_medium: storedUtm.utm_medium || '',
     utm_campaign: storedUtm.utm_campaign || '',
@@ -94,16 +97,16 @@ const fillTrackingFields = (form) => {
 
 export function initLeadSourceTracking() {
   const form = document.getElementById('contact-form');
-  if (!form) return;
 
-  setStoredValue(STORAGE_KEYS.landingPage, getStoredValue(STORAGE_KEYS.landingPage) || window.location.href);
-  setStoredValue(STORAGE_KEYS.referrer, getStoredValue(STORAGE_KEYS.referrer) || document.referrer || 'direct');
+  if (!getStoredValue(STORAGE_KEYS.landingPage)) setStoredValue(STORAGE_KEYS.landingPage, pageAddress());
+  if (!getStoredValue(STORAGE_KEYS.referrer)) setStoredValue(STORAGE_KEYS.referrer, referralOrigin());
 
   const currentUtm = getUtmParams();
   if (Object.keys(currentUtm).length > 0 && !getStoredValue(STORAGE_KEYS.utm)) {
     setStoredValue(STORAGE_KEYS.utm, JSON.stringify(currentUtm));
   }
 
+  if (!form) return;
   fillTrackingFields(form);
   form.addEventListener('submit', () => fillTrackingFields(form), { capture: true });
 }

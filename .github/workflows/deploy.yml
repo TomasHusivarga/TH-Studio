@@ -37,8 +37,12 @@ jobs:
           cache: 'npm'
       - name: Install dependencies
         run: npm ci
+      - name: Install Chromium for previews and tests
+        run: npx playwright install --with-deps chromium --only-shell
       - name: Build
         run: npm run build
+      - name: Check built pages and enquiry forms
+        run: npm test
       - name: Setup Pages
         uses: actions/configure-pages@v4
       - name: Upload artifact

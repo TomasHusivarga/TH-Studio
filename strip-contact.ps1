@@ -1,4 +1,4 @@
-# strip-contact.ps1
+﻿# strip-contact.ps1
 # Copies dist/ to dist-jaspravim/ and removes direct contact info from the static HTML export.
 # Run from the project root after npm run build: .\strip-contact.ps1
 
@@ -22,7 +22,9 @@ if (-not (Test-Path $noticePath)) {
     Write-Error "Notice template not found: $noticePath"
     exit 1
 }
-$notice = Get-Content $noticePath -Raw -Encoding UTF8
+$notice = (Get-Content $noticePath -Raw -Encoding UTF8).Replace('{{profile}}', $jaspravimProfile)
+$noticeSk = $notice.Replace('{{title}}', 'Čo chceš vytvoriť?').Replace('{{message}}', 'Napíš mi pár viet o projekte cez Jaspravím. Ozvem sa do 24 hodín.').Replace('{{action}}', 'Napísať cez Jaspravím')
+$noticeEn = $notice.Replace('{{title}}', 'What do you have in mind?').Replace('{{message}}', 'Tell me about your project on Jaspravím. I will reply within 24 hours.').Replace('{{action}}', 'Message me on Jaspravím')
 
 $htmlFiles = Get-ChildItem $dest -Filter "*.html" -Recurse
 foreach ($file in $htmlFiles) {
@@ -34,7 +36,8 @@ foreach ($file in $htmlFiles) {
 
     # Remove direct contact data from metadata, schema, content, and forms.
     $html = $html -replace '(?m)^\s*"email"\s*:\s*"[^"]*",?\s*\r?\n', ''
-    $html = $html -replace '(?s)<section[^>]*id=["'']kontakt["''][^>]*>.*?</section>', $notice
+    $localizedNotice = if ($html -match '<html lang="en"') { $noticeEn } else { $noticeSk }
+    $html = $html -replace '(?s)<section[^>]*id=["'']kontakt["''][^>]*>.*?</section>', $localizedNotice
     $html = $html -replace '(?s)<form[^>]*id=["'']contact-form["''][^>]*>.*?</form>', ''
     $html = $html -replace '(?s)<a[^>]*href=["'']mailto:[^"'']+["''][^>]*>.*?</a>', ''
     $html = $html -replace '(?s)<a[^>]*href=["'']tel:[^"'']+["''][^>]*>.*?</a>', ''
@@ -42,7 +45,7 @@ foreach ($file in $htmlFiles) {
 
     # Remove contact CTA items from navigation and point remaining contact CTAs to the platform profile.
     $html = $html -replace '(?s)<li[^>]*>\s*<a[^>]*class=["''][^"'']*nav-cta[^"'']*["''][^>]*>.*?</a>\s*</li>', ''
-    $html = $html -replace 'href=["''](?:/)?#kontakt["'']', "href=`"$jaspravimProfile`" target=`"_blank`" rel=`"noopener`""
+    $html = $html -replace 'href=["''](?:/(?:en/)?)?(?:\?service=[a-z]+)?#kontakt["'']', "href=`"$jaspravimProfile`" target=`"_blank`" rel=`"noopener`""
     $html = $html -replace 'href=["''](?:/)?projects/([^"'']+)["'']', 'href="/projects/$1"'
     $html = $html -replace 'href=["''](?:/)?gdpr\.html["'']', 'href="/gdpr.html"'
 
@@ -58,8 +61,13 @@ Get-ChildItem $dest -Recurse -File -Include "*.js","*.css","*.txt","*.xml","*.ht
     $content = $content -replace 'https://tomashusivarga\.github\.io/TH-Studio/', '/'
     $content = $content -replace 'https://tomashusivarga\.github\.io/', ($jaspravimSiteUrl + '/')
     $content = $content -replace 'Sitemap:\s*/sitemap\.xml', ('Sitemap: ' + $jaspravimSiteUrl + '/sitemap.xml')
-    $content = $content -replace '/#kontakt', $jaspravimProfile
-    $content = $content -replace '#kontakt', $jaspravimProfile
+    if ($_.Extension -eq '.js') {
+        $content = $content -replace 'href="\$\{[^}]+\}#kontakt"', ('href="' + $jaspravimProfile + '"')
+        $content = $content -replace '<a href="/gdpr\.html">[^<]*</a>', ''
+    }
+    if ($_.Name -eq 'sitemap.txt') {
+        $content = $content -replace '(?m)^.*gdpr\.html\r?\n?', ''
+    }
     $content = $content -replace 'mailto:Husivarga1412@gmail\.com\?subject=', ($jaspravimProfile + '?subject=')
     $content = $content -replace 'Husivarga1412@gmail\.com', 'jaspravim.sk/profil/tomas1412'
     Set-Content -Path $_.FullName -Value $content -Encoding UTF8 -NoNewline
@@ -86,7 +94,8 @@ if (Test-Path $sitemapPath) {
 }
 Write-Host "[5/7] Updated sitemap" -ForegroundColor Cyan
 
-$leaks = rg -n "mailto:|tel:|formspree|Husivarga1412@gmail\.com|#kontakt|/TH-Studio/|tomashusivarga\.github\.io" $dest
+$leaks = rg --no-ignore -n -g '!*.css' 'mailto:|tel:|formspree|Husivarga1412@gmail\.com|#kontakt|/TH-Studio/|tomashusivarga\.github\.io|gdpr\.html|href="[^"]+https://www\.jaspravim\.sk' $dest
+if ($LASTEXITCODE -gt 1) { throw 'Could not verify the marketplace export.' }
 if ($LASTEXITCODE -eq 0) {
     Write-Host $leaks -ForegroundColor Yellow
     Write-Error "Potential direct contact or GitHub Pages base path references remain."
